@@ -1,0 +1,73 @@
+# OpenClaw 博客系统 — Cursor 项目规则
+
+## 项目概述
+
+这是一个基于 ThinkPHP 5.0 的博客系统，包含前台展示、后台管理和 API 接口三个模块。
+
+## 技术栈
+
+- **后端**: PHP (>=5.4), ThinkPHP 5.0
+- **数据库**: MySQL (数据库名: tp)
+- **前端**: Vue.js, jQuery, Bootstrap, Editor.md (Markdown 编辑器), Swiper
+- **权限管理**: RBAC (gmars/tp5-rbac)
+- **分类管理**: 嵌套集合 (gmars/tp5-nestedsets)
+
+## 目录结构
+
+- `application/` — 应用代码
+  - `index/` — 前台模块 (博客展示、分类浏览)
+  - `admin/` — 后台模块 (博客管理、用户、角色、权限、标签、分类)
+  - `api/` — API 模块 (JSON 接口，前端 AJAX 调用)
+  - `config.php` — 全局配置
+  - `database.php` — 数据库配置
+  - `route.php` — 路由配置
+  - `common.php` — 公共函数
+- `public/` — Web 入口和静态资源
+  - `static/home/` — 前台 CSS/JS/图片
+  - `static/admin/` — 后台 CSS/JS
+- `thinkphp/` — ThinkPHP 框架核心（不要修改）
+- `extend/` — 扩展类库
+- `vendor/` — Composer 依赖（不要修改）
+
+## 编码规范
+
+- 类名: 驼峰命名，首字母大写 (如 `User`, `Blog`)
+- 控制器: 不加 Controller 后缀 (如 `Blog` 而非 `BlogController`)
+- 方法名: 驼峰命名，首字母小写 (如 `getUserName`)
+- 函数名: 小写字母 + 下划线 (如 `get_client_ip`)
+- 数据表和字段: 小写 + 下划线 (如 `think_role`, `user_name`)
+- 配置参数: 小写字母 + 下划线 (如 `url_route_on`)
+
+## ThinkPHP 5.0 开发要点
+
+- 使用命名空间: 控制器 `app\模块\controller\类名`, 模型 `app\模块\model\类名`
+- 控制器继承 `think\Controller`，后台控制器继承 `app\admin\controller\Base`
+- 模板使用 Think 模板引擎，后缀为 `.html`，模板标签 `{` 和 `}`
+- 数据库操作优先使用模型类或 `Db` 类
+- 路由定义在 `application/route.php`
+- 使用 `$this->assign()` 和 `$this->fetch()` 渲染视图
+- Session 前缀为 `think`，过期时间 2 小时
+
+## 权限系统 (RBAC)
+
+- 使用 `gmars/tp5-rbac` 组件
+- 相关数据表: `think_role`, `think_role_user`, `think_access`, `think_node`
+- 认证标识 SESSION key: `authId`
+- 管理员标识: `administrator`
+- 无需认证模块: `/admin/index`
+
+## API 开发
+
+- API 模块路径: `application/api/controller/`
+- 返回 JSON 格式数据
+- 支持 CORS 跨域请求
+- 已有接口: 首页菜单、Banner、博客列表、博客详情
+
+## 注意事项
+
+- 请使用中文进行回复和代码注释
+- 不要修改 `thinkphp/` 目录下的框架核心文件
+- 不要修改 `vendor/` 目录下的第三方库
+- 新增功能应遵循 ThinkPHP 5.0 的 MVC 模式
+- 数据库变更请使用 think-migration 迁移工具
+- 敏感信息（如数据库密码）不要硬编码，应使用环境变量或单独的配置文件
