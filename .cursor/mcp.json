@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "mysql": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@benborez/mcp-server-mysql",
+        "--host", "127.0.0.1",
+        "--port", "3306",
+        "--user", "root",
+        "--password", "root",
+        "--database", "tp"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@anthropic/mcp-filesystem",
+        "/workspace/application",
+        "/workspace/public"
+      ]
+    }
+  }
+}
